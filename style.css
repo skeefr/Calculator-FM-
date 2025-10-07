@@ -1,0 +1,332 @@
+/*My Code*/
+@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@100..900&display=swap');
+
+/* -----------------------------------
+   Global & Root Variables (Default)
+----------------------------------- */
+:root {
+  /* Typography */
+  --font: "League Spartan", sans-serif;
+  --bold: 700;
+  --font-size-number: 32px;
+}
+
+
+.theme-1 {
+  --bg-main: hsl(222, 26%, 31%);
+  --bg-toggle-keypad: hsl(223, 31%, 20%);
+  --bg-screen: hsl(224, 36%, 15%);
+
+  --btn-primary-bg: hsl(225, 21%, 49%);
+  --btn-primary-shadow: hsl(224, 28%, 35%);
+
+  --btn-accent-bg: hsl(6, 63%, 50%);
+  --btn-accent-shadow: hsl(6, 70%, 34%);
+
+  --btn-light-bg: hsl(30, 25%, 89%);
+  --btn-light-shadow: hsl(28, 16%, 65%);
+
+  /* Active state in buttons */
+  --btn-primary-active: hsl(30, 30%, 80%); /* Ordinary buttons (1,2.., x,/.., .)*/
+  --btn-secondary-active: hsl(225, 25%, 40%); /* Del and reset*/
+  --btn-equal-toggle: hsl(6, 63%, 45%); /* equal key and circle for toggle */
+
+
+  /* Text Colors */
+  --text-main: hsl(221, 14%, 31%); /* Ordinary buttons (1,2.., x,/.., .)*/
+  --top-text:hsl(0, 0%, 100%); /* calc, input, theme-text, and 123*/
+  --del-and-reset:hsl(0, 0%, 100%); /* del and reset key */
+  --equal-key: hsl(0, 0%, 100%); /* theme 3 will make different */
+}
+
+/* -----------------------------------
+   Theme 2
+----------------------------------- */
+.theme-2 {
+  --bg-main: hsl(0, 0%, 90%);
+  --bg-toggle-keypad: hsl(0, 5%, 81%);
+  --bg-screen: hsl(0, 0%, 93%);
+
+  --btn-primary-bg: hsl(185, 42%, 37%);
+  --btn-primary-shadow: hsl(185, 58%, 25%);
+
+  --btn-accent-bg: hsl(25, 98%, 40%);
+  --btn-accent-shadow: hsl(25, 99%, 27%);
+
+  --btn-light-bg: hsl(45, 7%, 89%);
+  --btn-light-shadow: hsl(35, 11%, 61%);
+
+    /* Active state in buttons */
+  --btn-primary-active:	hsl(45, 10%, 80%); 
+  --btn-secondary-active: hsl(185, 45%, 30%); 
+  --btn-equal-toggle: hsl(25, 98%, 35%); 
+
+
+  /* Text Colors */
+  --text-main: hsl(60, 10%, 19%);
+  --top-text:hsl(60, 10%, 19%);
+  --del-and-reset: hsl(0, 0%, 100%);
+  --equal-key: hsl(0, 0%, 100%);
+}
+
+/* -----------------------------------
+   Theme 3
+----------------------------------- */
+.theme-3 {
+  --bg-main: hsl(268, 75%, 9%);
+  --bg-toggle-keypad: hsl(268, 71%, 12%);
+  --bg-screen: hsl(268, 71%, 12%);
+
+  --btn-primary-bg: hsl(281, 89%, 26%);
+  --btn-primary-shadow: hsl(285, 91%, 52%);
+
+  --btn-accent-bg: hsl(176, 100%, 44%);
+  --btn-accent-shadow: hsl(177, 92%, 70%);
+
+  --btn-light-bg: hsl(268, 47%, 21%);
+  --btn-light-shadow: hsl(290, 70%, 36%);
+
+    /* Active state in buttons */
+  --btn-primary-active: hsl(268, 47%, 30%); 
+  --btn-secondary-active: hsl(281, 89%, 33%); 
+  --btn-equal-toggle: hsl(176, 100%, 40%); 
+
+
+  /* Text colors */
+  --text-main: hsl(52, 100%, 62%);
+  --top-text: hsl(52, 100%, 62%);
+  --del-and-reset: hsl(0, 0%, 100%);
+  --equal-key: hsl(198, 20%, 13%);
+}
+
+
+*{
+    padding: 0px;
+    margin: 0px;
+    box-sizing: border-box;
+}
+
+
+html{font-size: 62.5%;}
+
+
+body{
+    font-family: var(--font);
+    background-color: var(--bg-main);
+    
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+
+.Calculator{
+    font-family: var(--font);
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2rem;
+    max-width: 530px;
+    width: 90%;
+}
+
+
+.top-section {
+    color: var(--top-text);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+
+h3{
+    font-size: 3rem;
+    color: var(--top-text);
+    font-weight: var(bold);
+    margin-left: 5px;
+}
+
+
+.toggle-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    /* position: absolute;
+    right: 32.5%;
+    top: 4%; */
+}
+
+
+.numbers{
+    color: var(--top-text);
+
+    display: flex;
+    justify-content: flex-end;
+    font-size: 14px;/*20px*/
+    padding-right: 3px;
+    margin-right: 5px;
+    gap: 1.7rem;
+}
+
+
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+
+    font-size: 1.5rem;
+    color: var(--top-text);
+    font-weight: var(bold);
+    margin-left: 5px;
+}
+
+
+.toggle-container{
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 5px;
+    width: 7rem;
+    height: 2.6rem;
+    background-color: var(--bg-toggle-keypad);
+    border-radius: 13px;
+}
+
+
+.circle{
+    background-color: var(--btn-accent-bg);
+
+    border-radius: 50%;
+    height: 1.5rem;
+    width: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    justify-self: flex-end;
+    transition: 0.3s ease;
+}
+
+
+.numbers span{
+    cursor: pointer;
+}
+
+
+.calculator-board input{
+    color: var(--top-text);
+    background-color: var(--bg-screen);
+    font-family: var(--font);
+    font-weight: var(--bold);
+    
+    width: 100%;
+    font-size: 4.8rem;
+    text-align: right;
+    outline: none;
+    border: none;
+    padding: 4rem 3rem;
+    border-radius: 1rem;
+}
+
+
+.calculator-buttons{
+    background-color: var(--bg-toggle-keypad);
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: 3rem;
+    gap: 3rem;
+    padding: 3rem;
+    border-radius: 1rem;
+}
+
+
+.btn{
+    background-color: var(--btn-light-bg);
+    box-shadow: 0px 4px var(--btn-light-shadow);
+    color: var(--text-main);
+    font-family: var(--font);
+    font-weight: var(--bold);
+    
+    font-size: 4rem;
+    cursor: pointer;
+    border-radius: 8px;
+    padding: 1.5rem 0 0.5rem;
+    border: none;
+    transition: all 0.1s ease;
+}
+
+
+.btn:active {
+    background-color: var(--btn-primary-active);
+}
+
+
+.Reset{grid-column: 1/3;}
+
+
+.Delete , .Reset{
+    background-color: var(--btn-primary-bg);
+    box-shadow: 0px 4px var(--btn-primary-shadow);
+    color: var(--del-and-reset);
+
+    cursor: pointer;
+    border-radius: 8px;
+    font-size: 2.5rem;
+    padding: 1.5rem 0 1.2rem;
+    transition: all 0.1s ease;
+}
+
+
+.Reset:active, .Delete:active {
+    background-color: var(--btn-secondary-active);
+}
+
+
+.Equel{
+    background-color: var(--btn-accent-bg);
+    box-shadow: 0px 4px var(--btn-accent-shadow);
+    color: var(--equal-key);
+
+    cursor: pointer;
+    border-radius: 8px;
+    grid-column: 3/span 2;
+    padding: 1.5rem 0 1.2rem;
+    font-size: 2.5rem;
+    transition: all 0.1s ease;
+}
+
+
+.Equel:active, .circle:active {
+    background-color: var(--btn-equal-toggle);
+}
+
+
+@media (max-width: 600px) {
+    
+    html {
+        font-size: 58%;
+    }
+
+    .input-section > input {
+        padding: 3rem 3rem;
+    }
+
+    .btn-section {
+        gap: 1.2rem;
+        row-gap: 1.5;
+        border-radius: 0.8rem;
+    }
+
+    .btn {
+        padding: 2rem 0rem 1rem;
+    }
+
+    .reset, .equel {
+        padding: 2.2rem 0 1.5rem;
+    }
+
+}
